@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============================================================= -->
+<!--  SWAP THESE  ➜  business name, phone, email, suburb in <title>  -->
+<!-- ============================================================= -->
+<title>Ridgeline Kitchens — Kitchen Renovations, Sydney | Free Quote</title>
+<meta name="description" content="Sydney kitchen renovation specialists. Fixed-price quotes, one team start to finish, 10-year workmanship guarantee. Get your free quote today." />
+<meta name="theme-color" content="#14171C" />
+
+<!-- Open Graph (swap url + image once deployed) -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ridgeline Kitchens — Kitchen Renovations, Sydney" />
+<meta property="og:description" content="Fixed-price kitchen renovations. One team, start to finish. Free quote." />
+<meta property="og:image" content="assets/img/hero.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================== TOKENS ============================== */
+:root{
+  --ink:#14171C;       /* deep charcoal */
+  --ink-2:#1B1F26;     /* raised charcoal */
+  --bone:#F3EEE5;      /* warm off-white */
+  --bone-2:#EAE2D3;    /* sand */
+  --stone:#C9C0AF;     /* muted stone */
+  --brass:#B5843D;     /* brushed brass accent */
+  --brass-dk:#94692C;  /* brass hover */
+  --brass-soft:#D9B679;
+  --text:#23262B;
+  --muted:#6E6A60;
+  --line:rgba(20,23,28,.14);
+  --line-soft:rgba(20,23,28,.08);
+
+  --display:"Fraunces",Georgia,serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+
+  --maxw:1180px;
+  --gut:clamp(20px,5vw,72px);
+  --r:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+body{
+  font-family:var(--body);
+  color:var(--text);
+  background:var(--bone);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--brass);outline-offset:3px;border-radius:3px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+.eyebrow{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--brass-dk);
+  display:inline-flex;align-items:center;gap:.6em;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--brass)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bone);padding:10px 16px;z-index:200}
+.skip:focus{left:8px;top:8px}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.55em;
+  font-family:var(--body);font-weight:600;font-size:.96rem;
+  padding:.92em 1.5em;border-radius:999px;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brass);color:#1a1206;box-shadow:0 8px 24px -10px rgba(181,132,61,.7)}
+.btn-primary:hover{background:var(--brass-dk);color:#fff}
+.btn-ink{background:var(--ink);color:var(--bone)}
+.btn-ink:hover{background:var(--ink-2)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(20,23,28,.04)}
+.btn-lg{padding:1.05em 1.8em;font-size:1.02rem}
+.arrow{transition:transform .2s ease}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* ============================== HEADER ============================== */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(243,238,229,.82);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
+.brand{display:flex;align-items:baseline;gap:.5ch;font-family:var(--display);font-size:1.34rem;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.brand b{color:var(--brass)}
+.brand span{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;align-self:center;border-left:1px solid var(--line);padding-left:.7ch;margin-left:.3ch}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.93rem;font-weight:500;color:var(--text);opacity:.82;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{display:flex;align-items:center;gap:16px}
+.nav-phone{font-family:var(--mono);font-size:.92rem;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:.5em}
+.nav-phone svg{stroke:var(--brass)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+@media (max-width:920px){
+  .nav-links{display:none}
+  .nav-phone span{display:none}
+  .menu-btn{display:inline-flex}
+}
+
+/* ============================== HERO ============================== */
+.hero{position:relative;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(40px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,6vw,4.45rem);margin:.32em 0 .42em}
+.hero h1 em{font-style:italic;color:var(--brass-dk)}
+.hero-sub{font-size:clamp(1.04rem,1.6vw,1.18rem);color:var(--muted);max-width:30ch;margin-bottom:1.7em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:1.9em}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;color:var(--text)}
+.hero-trust span{display:flex;align-items:center;gap:.5em}
+.hero-trust span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brass)}
+
+.hero-media{position:relative}
+.hero-photo{
+  position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;
+  background:
+    radial-gradient(120% 120% at 70% 15%,#2a3038 0%,#171b21 55%,#0f1216 100%);
+  box-shadow:0 30px 70px -30px rgba(20,23,28,.55);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo .frame{position:absolute;inset:12px;border:1px solid rgba(255,255,255,.28);border-radius:8px;pointer-events:none;z-index:2}
+.hero-photo .ph-label{position:absolute;left:18px;bottom:16px;z-index:2;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+/* floating estimate teaser */
+.hero-card{
+  position:absolute;left:-26px;bottom:34px;z-index:5;
+  background:var(--bone);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;box-shadow:0 22px 50px -22px rgba(20,23,28,.45);max-width:228px;
+}
+.hero-card .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-card .v{font-family:var(--display);font-size:1.62rem;color:var(--ink);margin:.1em 0 .15em}
+.hero-card a{font-size:.82rem;font-weight:600;color:var(--brass-dk);display:inline-flex;gap:.4em;align-items:center}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-media{order:-1}
+  .hero-photo{aspect-ratio:16/12}
+  .hero-card{left:auto;right:14px;bottom:14px}
+  .hero-sub{max-width:none}
+}
+
+/* ============================== STATS BAR ============================== */
+.stats{background:var(--ink);color:var(--bone)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:clamp(28px,4vw,42px)}
+.stat .n{font-family:var(--display);font-size:clamp(1.9rem,3.4vw,2.7rem);color:#fff;line-height:1}
+.stat .n b{color:var(--brass-soft);font-weight:500}
+.stat .l{font-family:var(--mono);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(243,238,229,.6);margin-top:.6em}
+@media (max-width:680px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:26px 20px}}
+
+/* ============================== SECTIONS ============================== */
+section{padding-block:clamp(56px,8vw,104px)}
+.sec-head{max-width:60ch;margin-bottom:clamp(34px,4vw,52px)}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);margin:.45em 0 .35em}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+
+/* WORK / GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.shot{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#dfd6c4,#cfc4ad)}
+.shot::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);z-index:2}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.045)}
+.shot.tall{grid-column:span 5;aspect-ratio:4/5}
+.shot.wide{grid-column:span 7;aspect-ratio:7/5}
+.shot.half{grid-column:span 6;aspect-ratio:3/2}
+@media (max-width:760px){
+  .shot.tall,.shot.wide,.shot.half{grid-column:span 12;aspect-ratio:16/10}
+}
+/* graceful fallback: hide broken img so the stone gradient + caption show */
+img.img-missing{opacity:0}
+
+/* BEFORE / AFTER */
+.ba-wrap{display:grid;grid-template-columns:1fr;gap:0;margin-top:18px}
+.ba{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;background:#1c2128}
+.ba .layer{position:absolute;inset:0}
+.ba .layer img{width:100%;height:100%;object-fit:cover}
+.ba .before{background:linear-gradient(135deg,#8d8475,#6f675a)}
+.ba .after{background:linear-gradient(135deg,#2a3038,#14171c);clip-path:inset(0 0 0 50%)}
+.ba .tag{position:absolute;top:14px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(20,23,28,.55);padding:5px 10px;border-radius:6px;z-index:4}
+.ba .tag.b{left:14px}
+.ba .tag.a{right:14px}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--bone);z-index:5;transform:translateX(-1px)}
+.ba .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--bone);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:6}
+.ba .grip svg{stroke:var(--ink)}
+
+/* SERVICES */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:26px 24px 24px;position:relative;transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(20,23,28,.4);border-color:var(--line)}
+.card .num{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--brass-dk)}
+.card h3{font-size:1.34rem;margin:.7em 0 .4em}
+.card p{font-size:.96rem;color:var(--muted)}
+.card .ic{width:38px;height:38px;border-radius:9px;background:var(--bone-2);display:grid;place-items:center;margin-bottom:6px}
+.card .ic svg{stroke:var(--brass-dk)}
+@media (max-width:820px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.svc{grid-template-columns:1fr}}
+
+/* WHY / split feature */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.feature-media{border-radius:var(--r);overflow:hidden;aspect-ratio:5/6;background:linear-gradient(135deg,#2a3038,#14171c);position:relative}
+.feature-media img{width:100%;height:100%;object-fit:cover}
+.feature-media .ph-label{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.checks{list-style:none;display:grid;gap:18px;margin-top:18px}
+.checks li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.checks .tick{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex:none}
+.checks .tick svg{stroke:var(--brass-soft)}
+.checks h4{font-family:var(--body);font-weight:600;font-size:1.04rem;color:var(--ink)}
+.checks p{font-size:.95rem;color:var(--muted)}
+@media (max-width:820px){.feature{grid-template-columns:1fr}.feature-media{aspect-ratio:16/11;order:-1}}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:30px 24px 6px;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:none}
+.step .s-num{font-family:var(--mono);font-size:.8rem;color:var(--brass-dk);letter-spacing:.1em}
+.step .s-num b{color:var(--ink);font-size:2.1rem;font-family:var(--display);font-weight:500;display:block;margin-top:.1em;line-height:1}
+.step h3{font-size:1.18rem;margin:.7em 0 .35em}
+.step p{font-size:.93rem;color:var(--muted)}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:46px;height:3px;background:var(--brass)}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}.step{border-bottom:1px solid var(--line)}.step:nth-child(2n){border-right:none}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}.step{border-right:none}}
+
+/* ============================== QUOTE / ESTIMATE ============================== */
+.quote{background:var(--ink);color:var(--bone)}
+.quote .eyebrow{color:var(--brass-soft)}
+.quote .eyebrow::before{background:var(--brass-soft)}
+.quote h2{color:#fff}
+.quote-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(24px,3.5vw,46px);align-items:start;margin-top:14px}
+
+.estimator{background:var(--ink-2);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:26px 24px}
+.estimator h3{color:#fff;font-size:1.3rem;margin-bottom:4px}
+.estimator .hint{font-size:.88rem;color:rgba(243,238,229,.55);margin-bottom:20px}
+.field{margin-bottom:18px}
+.field > label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,238,229,.62);margin-bottom:9px}
+.seg{display:grid;grid-auto-flow:column;gap:8px}
+.seg.col3{grid-template-columns:repeat(3,1fr)}
+.seg.col2{grid-template-columns:repeat(2,1fr)}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;gap:2px;text-align:center;padding:11px 8px;border:1px solid rgba(255,255,255,.16);border-radius:10px;font-size:.88rem;font-weight:500;color:var(--bone);transition:all .18s;cursor:pointer;line-height:1.25}
+.opt span small{font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;color:rgba(243,238,229,.5)}
+.opt input:checked + span{background:var(--brass);border-color:var(--brass);color:#1a1206}
+.opt input:checked + span small{color:rgba(26,18,6,.7)}
+.opt input:focus-visible + span{outline:2px solid var(--brass-soft);outline-offset:2px}
+.est-readout{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.est-readout .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,229,.6)}
+.est-readout .range{font-family:var(--display);font-size:clamp(2rem,5vw,2.7rem);color:#fff;line-height:1.05;margin:.18em 0 .3em}
+.est-readout .range b{color:var(--brass-soft);font-weight:500}
+.est-readout .disc{font-size:.8rem;color:rgba(243,238,229,.5)}
+
+/* FORM */
+.formcard{background:var(--bone);border-radius:var(--r);padding:28px 26px;color:var(--text)}
+.formcard h3{font-size:1.34rem;margin-bottom:4px}
+.formcard .hint{font-size:.9rem;color:var(--muted);margin-bottom:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.finput{margin-bottom:14px}
+.finput label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.finput label .req{color:var(--brass-dk)}
+.finput input,.finput select,.finput textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  font-family:var(--body);font-size:.96rem;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s;
+}
+.finput textarea{resize:vertical;min-height:92px}
+.finput input:focus,.finput select:focus,.finput textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(181,132,61,.18)}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.form-note{font-size:.8rem;color:var(--muted);flex:1;min-width:180px}
+.hp{position:absolute;left:-9999px}
+.form-success{display:none;text-align:center;padding:28px 10px}
+.form-success.show{display:block}
+.form-success .ok{width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin:0 auto 16px}
+.form-success .ok svg{stroke:var(--brass-soft)}
+.form-success h3{margin-bottom:8px}
+.form-success p{color:var(--muted)}
+.is-hidden{display:none}
+@media (max-width:880px){.quote-grid{grid-template-columns:1fr}}
+@media (max-width:460px){.frow{grid-template-columns:1fr}}
+
+/* TESTIMONIALS */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:26px 24px}
+.rev .stars{color:var(--brass);font-size:1rem;letter-spacing:2px;margin-bottom:12px}
+.rev p{font-size:1rem;color:var(--text);margin-bottom:18px}
+.rev .who{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.rev .who b{color:var(--ink);font-weight:500}
+@media (max-width:820px){.revs{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto}
+.q{border-bottom:1px solid var(--line)}
+.q summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;gap:20px;align-items:center;font-family:var(--display);font-size:1.18rem;color:var(--ink)}
+.q summary::-webkit-details-marker{display:none}
+.q summary .pm{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.2s;font-family:var(--body)}
+.q[open] summary .pm{background:var(--ink);color:var(--bone);border-color:var(--ink);transform:rotate(45deg)}
+.q .a{padding:0 0 22px;color:var(--muted);font-size:1rem;max-width:64ch}
+
+/* FOOTER */
+footer{background:var(--ink-2);color:var(--bone);padding-block:clamp(48px,6vw,72px) 30px}
+.foot-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:42px;margin-bottom:42px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-cta h2{color:#fff;font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.foot-cols h5{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-soft);margin-bottom:14px}
+.foot-cols a,.foot-cols p{display:block;color:rgba(243,238,229,.74);font-size:.92rem;margin-bottom:9px}
+.foot-cols a:hover{color:#fff}
+.foot-brand .brand{color:#fff;margin-bottom:12px}
+.foot-brand p{max-width:34ch}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:rgba(243,238,229,.45)}
+@media (max-width:760px){.foot-cols{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+/* FLOATING MOBILE CALL */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:10px;padding:10px 14px env(safe-area-inset-bottom);background:rgba(20,23,28,.96);backdrop-filter:blur(8px)}
+.callbar .btn{flex:1;justify-content:center}
+@media (max-width:920px){.callbar{display:flex}body{padding-bottom:74px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#quote">Skip to free quote</a>
+
+<!-- ============================== HEADER ============================== -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Ridgeline<b>.</b> <span>Kitchens</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Our work</a>
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+61200000000" aria-label="Call us">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(02) 0000 0000</span>
+      </a>
+      <a class="btn btn-primary" href="#quote">Free quote</a>
+      <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').scrollIntoView()">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="#14171C" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Residential kitchen renovations · Sydney</span>
+      <h1>Kitchens,<br>renovated <em>properly.</em></h1>
+      <p class="hero-sub">One team from first measure to final reveal — with a fixed-price quote before a single cabinet comes out.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#quote">Get my free quote <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#work">See the work</a>
+      </div>
+      <div class="hero-trust">
+        <span>Licensed builder</span>
+        <span>Fully insured</span>
+        <span>10-yr workmanship guarantee</span>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-photo">
+        <img src="assets/img/hero.jpg" alt="Newly renovated modern kitchen with navy cabinetry, stone island and brass tapware" onerror="this.classList.add('img-missing')" />
+        <div class="frame"></div>
+        <div class="ph-label">Bondi · full renovation</div>
+      </div>
+      <div class="hero-card">
+        <div class="k">Instant estimate</div>
+        <div class="v">$28k–$45k</div>
+        <a href="#quote">Price your kitchen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== STATS ============================== -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="n">320<b>+</b></div><div class="l">Kitchens delivered</div></div>
+    <div class="stat"><div class="n">14<b> yrs</b></div><div class="l">Renovating across Sydney</div></div>
+    <div class="stat"><div class="n">4.9<b>★</b></div><div class="l">Avg. across 180 reviews</div></div>
+    <div class="stat"><div class="n">10<b> yr</b></div><div class="l">Workmanship guarantee</div></div>
+  </div>
+</div>
+
+<!-- ============================== WORK ============================== -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Recent work</span>
+      <h2>A look at kitchens we've transformed.</h2>
+      <p>Every project below was managed start to finish by our own team — no subbed-out chaos, no surprises on quote day.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="shot tall" data-cap="Hamptons · Mosman">
+        <img src="assets/img/gallery-1.jpg" alt="Bright white Hamptons-style renovated kitchen" onerror="this.classList.add('img-missing')" />
+      </div>
+      <div class="shot wide" data-cap="Warm contemporary · Newtown">
+        <img src="assets/img/gallery-2.jpg" alt="Warm contemporary kitchen with timber and black cabinetry" onerror="this.classList.add('img-missing')" />
+      </div>
+      <div class="shot half" data-cap="Coastal classic · Manly">
+        <img src="assets/img/gallery-3.jpg" alt="White coastal classic kitchen renovation" onerror="this.classList.add('img-missing')" />
+      </div>
+      <div class="shot half" data-cap="Moody luxe · Surry Hills">
+        <img src="assets/img/gallery-4.jpg" alt="Moody luxe kitchen with walnut and brass" onerror="this.classList.add('img-missing')" />
+      </div>
+    </div>
+
+    <!-- BEFORE / AFTER (drop assets/img/before.jpg + after.jpg for a real pair) -->
+    <div style="margin-top:34px">
+      <span class="eyebrow" style="margin-bottom:14px;display:inline-flex">Drag to reveal · before / after</span>
+      <div class="ba" id="ba" aria-label="Before and after slider, drag to compare">
+        <div class="layer before"><img src="assets/img/before.jpg" alt="Kitchen before renovation" onerror="this.style.display='none'"></div>
+        <div class="layer after" id="baAfter"><img src="assets/img/after.jpg" alt="Kitchen after renovation" onerror="this.style.display='none'"></div>
+        <span class="tag b">Before</span>
+        <span class="tag a">After</span>
+        <div class="handle" id="baHandle"></div>
+        <div class="grip" id="baGrip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SERVICES ============================== -->
+<section id="services" style="background:var(--bone-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Everything your kitchen needs, under one roof.</h2>
+      <p>From a fresh-face cosmetic update to a full structural reconfiguration — design, trades and project management handled by one accountable team.</p>
+    </div>
+    <div class="svc">
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg></div>
+        <div class="num">01 / Full renovations</div>
+        <h3>Complete kitchen renovations</h3>
+        <p>Strip-out to styling. New layouts, cabinetry, services and finishes, delivered on a fixed price and a fixed date.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 9v12M9 6h.01"/></svg></div>
+        <div class="num">02 / Joinery</div>
+        <h3>Custom cabinetry & joinery</h3>
+        <p>Made-to-measure cabinets, pantries and islands built for your space and the way you actually cook.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 8h18v3H3zM5 11v9h14v-9M9 16h6"/></svg></div>
+        <div class="num">03 / Benchtops</div>
+        <h3>Stone & engineered benchtops</h3>
+        <p>Templated, fabricated and installed — waterfall edges, undermount sinks and seamless joins.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 3h18v18H3zM3 9h18M9 3v18M15 3v18"/></svg></div>
+        <div class="num">04 / Tiling</div>
+        <h3>Splashbacks & tiling</h3>
+        <p>Subway, slab, herringbone or full-height stone — set straight, sealed and built to last.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 11l3 3 8-8M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="num">05 / Management</div>
+        <h3>Full project management</h3>
+        <p>Plumbing, electrical, plastering and waste — coordinated and scheduled so you only deal with us.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l9 4-9 4-9-4 9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div>
+        <div class="num">06 / Design</div>
+        <h3>3D design & layout</h3>
+        <p>See your new kitchen before we build it, with realistic renders and a layout that earns its space.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== WHY US ============================== -->
+<section id="why">
+  <div class="wrap feature">
+    <div class="feature-media">
+      <img src="assets/img/gallery-2.jpg" alt="Detail of a finished renovated kitchen" onerror="this.style.display='none'" />
+      <div class="ph-label">Workmanship that holds up</div>
+    </div>
+    <div>
+      <span class="eyebrow">Why homeowners choose us</span>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);margin:.45em 0 .2em">No surprises. <br>Just a kitchen you love.</h2>
+      <p style="color:var(--muted);font-size:1.05rem">Most reno stress comes from moving prices, ghosting tradies and blown timelines. We built our whole process to remove all three.</p>
+      <ul class="checks">
+        <li>
+          <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div><h4>Fixed-price quotes</h4><p>The number we quote is the number you pay. Variations only ever happen with your written sign-off.</p></div>
+        </li>
+        <li>
+          <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div><h4>One team, start to finish</h4><p>The same project manager from your first measure to handover — not a different number every week.</p></div>
+        </li>
+        <li>
+          <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div><h4>On-time, or we tell you why</h4><p>A locked schedule with clear milestones, and a single point of contact who actually answers.</p></div>
+        </li>
+        <li>
+          <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div><h4>Backed for 10 years</h4><p>Licensed, fully insured, and guaranteed in writing for a decade after the last cabinet goes in.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROCESS ============================== -->
+<section id="process" style="background:var(--bone-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Four steps from idea to reveal.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="s-num">Step <b>01</b></div><h3>Consult & measure</h3><p>We visit, listen, and measure to the millimetre. You get honest advice on what's worth doing.</p></div>
+      <div class="step"><div class="s-num">Step <b>02</b></div><h3>Design & fixed quote</h3><p>A 3D design and an itemised, fixed-price quote. No vague "from" pricing.</p></div>
+      <div class="step"><div class="s-num">Step <b>03</b></div><h3>Build</h3><p>Strip-out, trades and install — coordinated on a locked schedule, site kept clean.</p></div>
+      <div class="step"><div class="s-num">Step <b>04</b></div><h3>Reveal & guarantee</h3><p>Final walk-through, snag-free handover, and your 10-year workmanship guarantee in writing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== QUOTE + ESTIMATOR ============================== -->
+<section id="quote" class="quote">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:62ch">
+      <span class="eyebrow">Free quote</span>
+      <h2>Price your kitchen in 30 seconds — then we'll make it exact.</h2>
+      <p style="color:rgba(243,238,229,.65)">Use the estimator for an instant ballpark, then send the details. We'll come back within one business day with next steps and a time to measure up.</p>
+    </div>
+
+    <div class="quote-grid">
+      <!-- ESTIMATOR -->
+      <div class="estimator">
+        <h3>Instant estimate</h3>
+        <p class="hint">Indicative range — your on-site quote is free and fixed.</p>
+
+        <div class="field">
+          <label>Kitchen size</label>
+          <div class="seg col3" id="segSize">
+            <label class="opt"><input type="radio" name="size" value="small" /><span>Small<small>galley / compact</small></span></label>
+            <label class="opt"><input type="radio" name="size" value="medium" checked /><span>Medium<small>standard</small></span></label>
+            <label class="opt"><input type="radio" name="size" value="large" /><span>Large<small>open-plan</small></span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Scope of work</label>
+          <div class="seg col3" id="segScope">
+            <label class="opt"><input type="radio" name="scope" value="cosmetic" /><span>Cosmetic<small>same layout</small></span></label>
+            <label class="opt"><input type="radio" name="scope" value="standard" checked /><span>Standard<small>new kitchen</small></span></label>
+            <label class="opt"><input type="radio" name="scope" value="structural" /><span>Structural<small>walls moved</small></span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Benchtop</label>
+          <div class="seg col3" id="segBench">
+            <label class="opt"><input type="radio" name="bench" value="laminate" /><span>Laminate<small>budget</small></span></label>
+            <label class="opt"><input type="radio" name="bench" value="stone" checked /><span>Engineered<small>stone</small></span></label>
+            <label class="opt"><input type="radio" name="bench" value="premium" /><span>Natural<small>stone / marble</small></span></label>
+          </div>
+        </div>
+
+        <div class="est-readout">
+          <div class="k">Estimated project range</div>
+          <div class="range"><b id="estRange">$28k – $45k</b></div>
+          <div class="disc">Based on typical Sydney builds. Final price confirmed after a free on-site measure.</div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="formcard">
+        <div id="formInner">
+          <h3>Request your free quote</h3>
+          <p class="hint">No obligation. We'll never share your details.</p>
+
+          <!-- Netlify Forms: the backend. Submissions appear in your Netlify dashboard + email. -->
+          <form name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quoteForm" action="/?ok=1">
+            <input type="hidden" name="form-name" value="quote" />
+            <p class="hp"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+            <!-- estimator values ride along with the lead -->
+            <input type="hidden" name="estimate-range" id="hidRange" />
+            <input type="hidden" name="estimate-size" id="hidSize" />
+            <input type="hidden" name="estimate-scope" id="hidScope" />
+            <input type="hidden" name="estimate-bench" id="hidBench" />
+
+            <div class="frow">
+              <div class="finput"><label>Name <span class="req">*</span></label><input name="name" required autocomplete="name" placeholder="Jane Smith" /></div>
+              <div class="finput"><label>Phone <span class="req">*</span></label><input name="phone" type="tel" required autocomplete="tel" placeholder="0400 000 000" /></div>
+            </div>
+            <div class="frow">
+              <div class="finput"><label>Email <span class="req">*</span></label><input name="email" type="email" required autocomplete="email" placeholder="jane@email.com" /></div>
+              <div class="finput"><label>Suburb <span class="req">*</span></label><input name="suburb" required placeholder="e.g. Mosman" /></div>
+            </div>
+            <div class="finput">
+              <label>What are you planning?</label>
+              <select name="timeframe">
+                <option value="">Rough timeframe…</option>
+                <option>ASAP / ready to go</option>
+                <option>Within 1–3 months</option>
+                <option>3–6 months</option>
+                <option>Just researching</option>
+              </select>
+            </div>
+            <div class="finput"><label>Anything we should know?</label><textarea name="details" placeholder="Tell us about your kitchen — current issues, must-haves, rough budget…"></textarea></div>
+
+            <div class="form-foot">
+              <button type="submit" class="btn btn-ink btn-lg" id="submitBtn">Send my free quote request <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <p class="form-note">Or call <a href="tel:+61200000000" style="color:var(--brass-dk);font-weight:600">(02) 0000 0000</a> — we usually reply same day.</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- success state -->
+        <div class="form-success" id="formSuccess">
+          <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Request received — thank you.</h3>
+          <p>We've got your details and we'll be in touch within one business day to lock in a time to measure up.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REVIEWS ============================== -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Reviews</span>
+      <h2>The reason 9 in 10 jobs come from referrals.</h2>
+    </div>
+    <div class="revs">
+      <article class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"The quote was the final price — to the dollar. Finished two days early and the site was spotless every afternoon. Couldn't fault them."</p>
+        <div class="who"><b>Sarah & Tom M.</b> · Mosman</div>
+      </article>
+      <article class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"We'd been burned by a previous builder. Ridgeline showed up when they said, communicated every step, and the joinery is genuinely beautiful."</p>
+        <div class="who"><b>David L.</b> · Newtown</div>
+      </article>
+      <article class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"From the 3D design to handover it just felt handled. The kitchen completely changed how we use the house. Worth every cent."</p>
+        <div class="who"><b>Priya R.</b> · Manly</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section id="faq" style="background:var(--bone-2)">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow" style="justify-content:center">Good to know</span>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq">
+      <details class="q" open><summary>How much does a kitchen renovation cost?<span class="pm">+</span></summary><div class="a">Most Sydney kitchen renovations land between $25k and $70k depending on size, layout changes and finishes. Use the estimator above for an instant ballpark — then we confirm an exact, fixed price after a free on-site measure.</div></details>
+      <details class="q"><summary>How long will my kitchen take?<span class="pm">+</span></summary><div class="a">A typical renovation runs 3–5 weeks on site once materials are in, plus design and lead time beforehand. We give you a locked schedule with milestones at quote stage so there are no moving targets.</div></details>
+      <details class="q"><summary>Do you handle plumbing and electrical?<span class="pm">+</span></summary><div class="a">Yes. We coordinate all licensed trades — plumbing, electrical, gas, plastering, tiling and waste removal — so you deal with one team and one schedule, not five separate contractors.</div></details>
+      <details class="q"><summary>Is there a warranty?<span class="pm">+</span></summary><div class="a">Every renovation is covered by our 10-year workmanship guarantee in writing, on top of all manufacturer warranties for appliances, stone and hardware. We're a licensed builder and fully insured.</div></details>
+      <details class="q"><summary>What areas do you service?<span class="pm">+</span></summary><div class="a">We work across the Sydney metro area and surrounds. Not sure if you're in range? Send a quote request with your suburb and we'll confirm straight away.</div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-cta">
+      <h2>Ready to start? Your quote is free.</h2>
+      <a class="btn btn-primary btn-lg" href="#quote">Get my free quote <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <div class="brand">Ridgeline<b style="color:var(--brass-soft)">.</b> Kitchens</div>
+        <p>Sydney's fixed-price kitchen renovation team. Licensed, insured, and guaranteed for 10 years.</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="tel:+61200000000">(02) 0000 0000</a>
+        <a href="mailto:hello@ridgelinekitchens.com.au">hello@ridgelinekitchens.com.au</a>
+        <p>Mon–Fri 7am–5pm · Sat by appt.</p>
+      </div>
+      <div>
+        <h5>Service areas</h5>
+        <p>Eastern Suburbs</p>
+        <p>North Shore · Northern Beaches</p>
+        <p>Inner West · Sydney metro</p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#work">Our work</a>
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#quote">Free quote</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr"></span> Ridgeline Kitchens · ABN 00 000 000 000 · Builder Lic. 000000C</span>
+      <span>Built for the trade · swap copy &amp; details before launch</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING MOBILE CALL BAR -->
+<div class="callbar">
+  <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" href="tel:+61200000000">Call now</a>
+  <a class="btn btn-primary" href="#quote">Free quote</a>
+</div>
+
+<!-- ============================== JSON-LD (SEO) ============================== -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"GeneralContractor",
+  "name":"Ridgeline Kitchens",
+  "image":"assets/img/hero.jpg",
+  "telephone":"+61200000000",
+  "email":"hello@ridgelinekitchens.com.au",
+  "priceRange":"$$",
+  "areaServed":"Sydney, NSW",
+  "address":{"@type":"PostalAddress","addressLocality":"Sydney","addressRegion":"NSW","addressCountry":"AU"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"180"}
+}
+</script>
+
+<script>
+/* ===================================================================
+   CONFIG  ➜  this is the only block you should need to touch.
+   =================================================================== */
+const CONFIG = {
+  // Optional API connector. Paste a Zapier / Make / n8n / CRM webhook URL
+  // and every quote lead is ALSO POSTed there as JSON (email, Slack, sheet…).
+  // Leave "" to use Netlify Forms only. Both can run at once.
+  LEAD_WEBHOOK_URL: ""
+};
+
+/* ---- year ---- */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ===================== INSTANT ESTIMATOR ===================== */
+// Indicative ranges (AUD). Tune freely to match real pricing.
+const BASE = { small:[18000,30000], medium:[28000,45000], large:[46000,72000] };
+const SCOPE = { cosmetic:0.72, standard:1.0, structural:1.34 };
+const BENCH = { laminate:0, stone:3500, premium:8000 };
+
+const fmt = n => '$' + Math.round(n/1000) + 'k';
+function readEstimate(){
+  const size  = document.querySelector('input[name="size"]:checked').value;
+  const scope = document.querySelector('input[name="scope"]:checked').value;
+  const bench = document.querySelector('input[name="bench"]:checked').value;
+  let [lo,hi] = BASE[size];
+  lo = lo*SCOPE[scope] + BENCH[bench];
+  hi = hi*SCOPE[scope] + BENCH[bench];
+  const range = fmt(lo) + ' – ' + fmt(hi);
+  document.getElementById('estRange').textContent = range;
+  // sync hidden fields + hero card
+  document.getElementById('hidRange').value = range;
+  document.getElementById('hidSize').value  = size;
+  document.getElementById('hidScope').value = scope;
+  document.getElementById('hidBench').value = bench;
+  const hc = document.querySelector('.hero-card .v'); if(hc) hc.textContent = range;
+  return {size,scope,bench,range};
+}
+document.querySelectorAll('#segSize input,#segScope input,#segBench input')
+  .forEach(el => el.addEventListener('change', readEstimate));
+readEstimate();
+
+/* ===================== BEFORE / AFTER SLIDER ===================== */
+(function(){
+  const ba=document.getElementById('ba'), after=document.getElementById('baAfter'),
+        handle=document.getElementById('baHandle'), grip=document.getElementById('baGrip');
+  if(!ba) return;
+  let down=false;
+  const set=p=>{p=Math.max(2,Math.min(98,p));after.style.clipPath=`inset(0 0 0 ${p}%)`;handle.style.left=p+'%';grip.style.left=p+'%';};
+  const fromEvent=e=>{const r=ba.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;set(x/r.width*100);};
+  ba.addEventListener('mousedown',e=>{down=true;fromEvent(e);});
+  window.addEventListener('mousemove',e=>{if(down)fromEvent(e);});
+  window.addEventListener('mouseup',()=>down=false);
+  ba.addEventListener('touchstart',e=>{down=true;fromEvent(e);},{passive:true});
+  ba.addEventListener('touchmove',e=>{if(down)fromEvent(e);},{passive:true});
+  ba.addEventListener('touchend',()=>down=false);
+  set(50);
+})();
+
+/* ===================== FORM SUBMIT (Netlify + webhook) ===================== */
+const form=document.getElementById('quoteForm');
+const encode=data=>Object.keys(data).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(data[k])).join('&');
+
+form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true; btn.style.opacity=.7; btn.textContent='Sending…';
+  readEstimate(); // make sure hidden fields are current
+
+  const fd=new FormData(form);
+  const data={}; fd.forEach((v,k)=>data[k]=v);
+
+  // 1) Netlify Forms (the built-in backend)
+  try{
+    await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:encode(data)});
+  }catch(err){ /* on a non-Netlify host this no-ops; webhook still fires */ }
+
+  // 2) Optional API connector → your webhook (email / CRM / Slack / sheet)
+  if(CONFIG.LEAD_WEBHOOK_URL){
+    try{
+      await fetch(CONFIG.LEAD_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'website-quote',received:new Date().toISOString(),...data})});
+    }catch(err){ console.warn('Webhook failed',err); }
+  }
+
+  // success state
+  document.getElementById('formInner').classList.add('is-hidden');
+  document.getElementById('formSuccess').classList.add('show');
+  document.getElementById('formSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+
+  // optional: fire analytics conversion here, e.g. gtag('event','generate_lead');
+});
+</script>
+</body>
+</html>
